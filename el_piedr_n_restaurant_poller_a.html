@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Piedrón - Restaurant Pollería | Alto Larán</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Fraunces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fraunces"', 'serif'],
+          },
+          colors: {
+            piedron: {
+              orange: '#E86A24',
+              orangeDark: '#C85212',
+              orangeLight: '#FFF5EE',
+              green: '#2E7D32',
+              greenDark: '#1B5E20',
+              red: '#D32F2F',
+              gray: '#9E9E9E',
+              dark: '#1C1917',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados y texturas sutiles para dar realismo */
+    body {
+      background-color: #FFFBF7;
+      color: #1C1917;
+    }
+
+    .logo-card-real {
+      background: linear-gradient(145deg, #EB732E 0%, #DF631E 60%, #CE5513 100%);
+      box-shadow: 
+        0 25px 50px -12px rgba(200, 82, 18, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.35),
+        inset 0 -4px 10px rgba(130, 45, 5, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Sutil brillo tipo vinilo/acrílico en el logo */
+    .logo-card-real::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 55%);
+      pointer-events: none;
+    }
+
+    .hero-pattern {
+      background-color: #E86A24;
+      background-image: 
+        radial-gradient(at 85% 15%, rgba(255, 183, 77, 0.35) 0px, transparent 50%),
+        radial-gradient(at 10% 85%, rgba(183, 65, 14, 0.55) 0px, transparent 50%);
+    }
+
+    .card-hover {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 35px -10px rgba(232, 106, 36, 0.16);
+    }
+
+    /* Ocultar scrollbar en pestañas móviles */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-piedron-orange selection:text-white">
+
+  <!-- BARRA SUPERIOR DE AVISO RÁPIDO -->
+  <div class="bg-piedron-dark text-white text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        <span><strong>Horario:</strong> 12:00 m. – 2:00 p. m. &nbsp;|&nbsp; 6:00 p. m. – 10:00 p. m.</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="hidden md:inline text-orange-200"><i class="fa-solid fa-location-dot mr-1"></i> Calle Mariscal Castilla 211, Alto Larán</span>
+        <a href="https://wa.me/51956006779" target="_blank" class="font-bold text-green-400 hover:text-green-300 transition flex items-center gap-1">
+          <i class="fa-brands fa-whatsapp text-base"></i> 956 006 779
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN PRINCIPAL -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Marca en Header -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-xl logo-card-real p-1.5 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          <!-- Mini SVG del Logo -->
+          <svg viewBox="0 0 220 200" class="w-full h-full">
+            <path d="M72 48 C62 32, 74 14, 90 24 C96 10, 118 14, 115 34 C128 24, 142 40, 128 52 C110 44, 88 46, 72 48 Z" fill="#D32F2F" stroke="#BDBDBD" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M68 64 C84 42, 122 42, 134 66 L146 72 L134 78 C116 105, 132 135, 162 126" fill="none" stroke="#BDBDBD" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M162 126 C174 110, 195 104, 198 114 C200 122, 180 126, 165 128 C184 126, 206 128, 206 138 C206 146, 182 142, 165 134 C180 144, 192 158, 184 164 C176 168, 166 150, 160 136 L156 156" fill="#BDBDBD"/>
+            <text x="110" y="185" text-anchor="middle" fill="#2E7D32" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="42">Piedrón</text>
+          </svg>
+        </div>
+        <div>
+          <span class="block text-xl font-extrabold tracking-tight text-piedron-dark leading-none">
+            El <span class="text-piedron-green">Piedrón</span>
+          </span>
+          <span class="block text-[11px] font-bold tracking-widest text-piedron-orange uppercase mt-0.5">
+            Restaurant - Pollería
+          </span>
+        </div>
+      </a>
+
+      <!-- Enlaces Desktop -->
+      <nav class="hidden md:flex items-center gap-8 font-semibold text-stone-700">
+        <a href="#inicio" class="hover:text-piedron-orange transition">Inicio</a>
+        <a href="#carta" class="hover:text-piedron-orange transition">Nuestra Carta</a>
+        <a href="#destacados" class="hover:text-piedron-orange transition">Especialidades</a>
+        <a href="#ubicacion" class="hover:text-piedron-orange transition">Ubicación y Horario</a>
+      </nav>
+
+      <!-- Botones de Acción -->
+      <div class="flex items-center gap-3">
+        <!-- Botón Carrito -->
+        <button onclick="toggleCart()" class="relative bg-orange-50 hover:bg-orange-100 text-piedron-orange border border-orange-200 font-bold px-3.5 py-2.5 rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-lg"></i>
+          <span class="hidden sm:inline text-sm">Mi Pedido</span>
+          <span id="cart-badge" class="bg-piedron-orange text-white text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
+
+        <!-- Botón WhatsApp Directo -->
+        <a href="https://wa.me/51956006779?text=Hola%20El%20Piedr%C3%B3n,%20quisiera%20hacer%20un%20pedido" target="_blank" class="bg-piedron-green hover:bg-piedron-greenDark text-white font-bold px-4 py-2.5 rounded-xl shadow-md shadow-green-700/20 transition flex items-center gap-2 text-sm">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span class="hidden lg:inline">Pedir ahora</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECCIÓN PORTADA (HERO) -->
+  <section id="inicio" class="hero-pattern text-white relative overflow-hidden py-12 sm:py-16 lg:py-24">
+    <!-- Decoración sutil de fondo -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px); background-size: 28px 28px;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Columna Izquierda: Texto y Llamado a la acción -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase mb-6">
+            <i class="fa-solid fa-fire text-yellow-300"></i>
+            <span>El verdadero sabor de Alto Larán</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight mb-5">
+            El sabor tradicional de la brasa en <span class="text-yellow-200 underline decoration-piedron-green decoration-4 underline-offset-8">El Piedrón</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-orange-50 font-medium max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Disfruta de nuestro jugoso <strong>Pollo a la Brasa</strong> con papas crocantes, generosos <strong>Mostritos</strong>, menú casero del día y platos criollos preparados al momento.
+          </p>
+
+          <!-- Botones principales Hero -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+            <a href="#carta" class="w-full sm:w-auto bg-white text-piedron-orange hover:bg-orange-50 font-extrabold px-8 py-4 rounded-2xl shadow-xl transition flex items-center justify-center gap-3 text-base">
+              <i class="fa-solid fa-utensils"></i>
+              <span>Ver Carta y Precios</span>
+            </a>
+            <a href="https://wa.me/51956006779?text=Hola%20El%20Piedr%C3%B3n,%20deseo%20realizar%20un%20pedido" target="_blank" class="w-full sm:w-auto bg-piedron-green hover:bg-piedron-greenDark text-white font-extrabold px-8 py-4 rounded-2xl shadow-xl border border-green-400/30 transition flex items-center justify-center gap-3 text-base">
+              <i class="fa-brands fa-whatsapp text-xl"></i>
+              <span>Pedir por WhatsApp: 956 006 779</span>
+            </a>
+          </div>
+
+          <!-- Tarjetas rápidas de datos clave -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto lg:mx-0 text-left">
+            <div class="bg-black/20 backdrop-blur-sm border border-white/15 rounded-2xl p-4 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0 text-yellow-300">
+                <i class="fa-solid fa-location-dot text-lg"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-orange-200 font-bold">Ubicación</p>
+                <p class="text-sm font-bold text-white">Calle Mariscal Castilla 211, Alto Larán</p>
+              </div>
+            </div>
+
+            <div class="bg-black/20 backdrop-blur-sm border border-white/15 rounded-2xl p-4 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0 text-green-300">
+                <i class="fa-regular fa-clock text-lg"></i>
+              </div>
+              <div>
+                <p class="text-xs uppercase tracking-wider text-orange-200 font-bold">Horario de Atención</p>
+                <p class="text-sm font-bold text-white">12:00 m – 2:00 pm / 6:00 pm – 10:00 pm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Recreación Fiel y Realista del Logo Oficial + Foto Destacada -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-full max-w-[380px] mx-auto">
+            <!-- Placa Oficial del Logo recreada con relieve, sombras y proporción exacta -->
+            <div class="logo-card-real rounded-3xl p-6 sm:p-8 border-4 border-white/25 transform hover:scale-[1.02] transition duration-300">
+              <svg viewBox="0 0 420 410" class="w-full h-auto drop-shadow-md" role="img" aria-label="Logotipo Oficial El Piedrón Restaurant Pollería">
+                <defs>
+                  <!-- Sombra realista de relieve para el vinilo -->
+                  <filter id="vinylShadow" x="-10%" y="-10%" width="125%" height="125%">
+                    <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#4A1A03" flood-opacity="0.32"/>
+                  </filter>
+                  <!-- Brillo sutil en la cresta roja -->
+                  <linearGradient id="crestGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#E53935"/>
+                    <stop offset="55%" stop-color="#C62828"/>
+                    <stop offset="100%" stop-color="#9E1B1B"/>
+                  </linearGradient>
+                  <!-- Gradiente satinado gris plata del gallo y "el" -->
+                  <linearGradient id="silverGray" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#BCBEC0"/>
+                    <stop offset="100%" stop-color="#939598"/>
+                  </linearGradient>
+                  <!-- Gradiente verde vibrante de "Piedrón" -->
+                  <linearGradient id="piedronGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#2E8B22"/>
+                    <stop offset="100%" stop-color="#1E6B16"/>
+                  </linearGradient>
+                </defs>
+
+                <g filter="url(#vinylShadow)">
+                  <!-- Cresta Roja con borde gris grueso tal cual el logo original -->
+                  <path d="M126 102 C104 82, 114 54, 138 62 C136 32, 168 24, 180 50 C196 28, 226 42, 214 68 C190 60, 152 74, 126 102 Z" 
+                        fill="url(#crestGrad)" 
+                        stroke="url(#silverGray)" 
+                        stroke-width="11" 
+                        stroke-linejoin="round"/>
+
+                  <!-- Silueta curva del gallo: cabeza, pico y pecho/cuerpo -->
+                  <path d="M128 118 C156 76, 212 72, 232 108 L254 116 L234 128 C202 168, 214 224, 282 212" 
+                        fill="none" 
+                        stroke="url(#silverGray)" 
+                        stroke-width="14" 
+                        stroke-linecap="round" 
+                        stroke-linejoin="round"/>
+
+                  <!-- Plumas de la cola del gallo (4 plumas estilizadas + pata inferior) -->
+                  <g fill="url(#silverGray)">
+                    <!-- Pluma superior -->
+                    <path d="M280 212 C304 176, 344 156, 352 170 C360 184, 322 204, 286 215 Z"/>
+                    <!-- Pluma media alta -->
+                    <path d="M284 214 C324 198, 372 198, 374 214 C376 230, 326 226, 286 218 Z"/>
+                    <!-- Pluma media baja -->
+                    <path d="M284 217 C322 224, 356 244, 346 256 C336 268, 304 242, 282 220 Z"/>
+                    <!-- Pluma / garra inferior izquierda -->
+                    <path d="M282 218 L306 262 C308 267, 301 271, 297 266 L276 222 Z"/>
+                  </g>
+
+                  <!-- Texto "el" en gris plata a la izquierda -->
+                  <text x="52" y="232" fill="url(#silverGray)" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="88" letter-spacing="-2">el</text>
+
+                  <!-- Texto principal "Piedrón" en verde bosque -->
+                  <text x="210" y="346" text-anchor="middle" fill="url(#piedronGreen)" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="112" letter-spacing="-2">Piedrón</text>
+
+                  <!-- Subtítulo inferior "RESTAURANT- POLLERIA" -->
+                  <text x="210" y="388" text-anchor="middle" fill="#8C8E91" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="25.5" letter-spacing="1.8">RESTAURANT- POLLERIA</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Etiqueta flotante de oferta destacada -->
+            <div class=" -mt-6 mx-4 bg-white text-piedron-dark rounded-2xl p-4 shadow-xl border border-orange-100 flex items-center justify-between relative z-20">
+              <div class="flex items-center gap-3">
+                <img src="https://tofuu.getjusto.com/orioneat-local/resized2/WucYaNY6sTt2PdhxA-1080-x.webp" alt="Pollo a la Brasa" class="w-14 h-14 rounded-xl object-cover shadow-sm" onerror="this.src='https://placehold.co/100x100/E86A24/FFFFFF?text=Brasa'">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-piedron-green bg-green-50 px-2 py-0.5 rounded-md">Especialidad</span>
+                  <p class="font-extrabold text-base text-stone-900 mt-0.5">1/4 Pollo a la Brasa</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="block text-xs text-stone-400 font-semibold">Solo</span>
+                <span class="text-2xl font-extrabold text-piedron-orange">S/ 17.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN PLATOS ESTRELLA (FOTOS REALES) -->
+  <section id="destacados" class="py-16 bg-white border-b border-orange-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-piedron-orange font-extrabold text-xs sm:text-sm uppercase tracking-widest">Los favoritos de la casa</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-stone-900 mt-2">
+          Nuestras Especialidades
+        </h2>
+        <p class="text-stone-600 mt-3 text-base">
+          Preparados al instante con ingredientes frescos y el toque secreto de El Piedrón.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Card 1: Pollo a la Brasa -->
+        <div class="bg-[#FFFBF7] rounded-3xl overflow-hidden border border-orange-100 card-hover flex flex-col">
+          <div class="h-56 overflow-hidden relative">
+            <img src="https://tofuu.getjusto.com/orioneat-local/resized2/WucYaNY6sTt2PdhxA-1080-x.webp" alt="Pollo a la Brasa Entero" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/E86A24/FFFFFF?text=Pollo+a+la+Brasa'">
+            <span class="absolute top-4 left-4 bg-piedron-orange text-white text-xs font-extrabold px-3 py-1.5 rounded-full shadow">
+              <i class="fa-solid fa-fire mr-1"></i> A la Brasa
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start gap-2 mb-2">
+                <h3 class="text-xl font-extrabold text-stone-900">Pollo a la Brasa</h3>
+                <span class="text-xl font-extrabold text-piedron-orange">Desde S/ 10</span>
+              </div>
+              <p class="text-stone-600 text-sm leading-relaxed mb-5">
+                Pollo jugoso y bien dorado acompañado de abundantes papas fritas crocantes, ensalada fresca y nuestras cremas caseras.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-orange-100">
+              <span class="text-xs font-bold text-stone-500">Entero • 1/2 • 1/4 • 1/8</span>
+              <button onclick="addToCart('1/4 Pollo a la Brasa', 17.00)" class="bg-piedron-orange hover:bg-piedron-orangeDark text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                + Agregar 1/4 (S/ 17)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Mostrito / Mostrazo -->
+        <div class="bg-[#FFFBF7] rounded-3xl overflow-hidden border border-orange-100 card-hover flex flex-col">
+          <div class="h-56 overflow-hidden relative">
+            <img src="https://tofuu.getjusto.com/orioneat-local/resized2/on4RtTSjwLzGaEhrZ-2400-x.webp" alt="Mostrito y Mostrazo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/2E7D32/FFFFFF?text=Mostrito+y+Mostrazo'">
+            <span class="absolute top-4 left-4 bg-piedron-green text-white text-xs font-extrabold px-3 py-1.5 rounded-full shadow">
+              <i class="fa-solid fa-star mr-1"></i> Más Pedido
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start gap-2 mb-2">
+                <h3 class="text-xl font-extrabold text-stone-900">Mostrito & Mostrazo</h3>
+                <span class="text-xl font-extrabold text-piedron-orange">S/ 12 - S/ 17</span>
+              </div>
+              <p class="text-stone-600 text-sm leading-relaxed mb-5">
+                La combinación perfecta: presa de pollo a la brasa (1/8 en Mostrito o 1/4 en Mostrazo) con arroz chaufa y papas fritas.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-orange-100">
+              <span class="text-xs font-bold text-stone-500">Contundente y sabroso</span>
+              <button onclick="addToCart('Mostrito (1/8 Pollo + Chaufa + Papas)', 12.00)" class="bg-piedron-orange hover:bg-piedron-orangeDark text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                + Agregar Mostrito
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Caldo de Gallina & Chaufa -->
+        <div class="bg-[#FFFBF7] rounded-3xl overflow-hidden border border-orange-100 card-hover flex flex-col">
+          <div class="h-56 overflow-hidden relative">
+            <img src="https://mirecetadehoy.com/assets/images/2025/12/caldo-de-gallina_800x534.webp" alt="Caldo de Gallina" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/D32F2F/FFFFFF?text=Caldo+de+Gallina'">
+            <span class="absolute top-4 left-4 bg-piedron-red text-white text-xs font-extrabold px-3 py-1.5 rounded-full shadow">
+              <i class="fa-solid fa-bowl-hot mr-1"></i> Bien Calientito
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start gap-2 mb-2">
+                <h3 class="text-xl font-extrabold text-stone-900">Caldo de Gallina</h3>
+                <span class="text-xl font-extrabold text-piedron-orange">S/ 10.00</span>
+              </div>
+              <p class="text-stone-600 text-sm leading-relaxed mb-5">
+                Sustancioso caldo tradicional con presa de gallina, fideos, papa amarilla, huevo, cebollita china, limón y cancha serrana.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-orange-100">
+              <span class="text-xs font-bold text-stone-500">Ideal para las noches</span>
+              <button onclick="addToCart('Caldo de Gallina', 10.00)" class="bg-piedron-orange hover:bg-piedron-orangeDark text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                + Agregar Caldo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN CARTA INTERACTIVA COMPLETA -->
+  <section id="carta" class="py-16 sm:py-20 bg-[#FFFBF7]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-piedron-green font-extrabold text-xs sm:text-sm uppercase tracking-widest">Carta Oficial • Precios en Soles</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-stone-900 mt-1">
+            Nuestra Carta y Tarifas
+          </h2>
+          <p class="text-stone-600 mt-2">
+            Selecciona tus platos favoritos para armar tu pedido y enviarlo directo por WhatsApp.
+          </p>
+        </div>
+
+        <!-- Filtros por Categoría -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
+          <button onclick="filterMenu('todos')" data-cat="todos" class="filter-btn active bg-piedron-orange text-white font-bold px-4 py-2.5 rounded-xl text-sm whitespace-nowrap transition shadow-sm">
+            Todos (11)
+          </button>
+          <button onclick="filterMenu('brasa')" data-cat="brasa" class="filter-btn bg-white hover:bg-orange-50 text-stone-700 border border-orange-200 font-bold px-4 py-2.5 rounded-xl text-sm whitespace-nowrap transition">
+            Pollo a la Brasa
+          </button>
+          <button onclick="filterMenu('combinados')" data-cat="combinados" class="filter-btn bg-white hover:bg-orange-50 text-stone-700 border border-orange-200 font-bold px-4 py-2.5 rounded-xl text-sm whitespace-nowrap transition">
+            Mostritos y Criollos
+          </button>
+          <button onclick="filterMenu('carta')" data-cat="carta" class="filter-btn bg-white hover:bg-orange-50 text-stone-700 border border-orange-200 font-bold px-4 py-2.5 rounded-xl text-sm whitespace-nowrap transition">
+            Carta, Menú y Más
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de Platos (Renderizado dinámico con JS para mayor precisión e interactividad) -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Las tarjetas se generan automáticamente desde el catálogo exacto -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN UBICACIÓN, HORARIOS Y CONTACTO DIRECTO -->
+  <section id="ubicacion" class="py-16 sm:py-20 bg-white border-t border-orange-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-piedron-orange font-extrabold text-xs sm:text-sm uppercase tracking-widest">Visítanos o Pide Delivery</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-stone-900 mt-2">
+          Ubicación y Horarios de Atención
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Tarjeta 1: Dirección -->
+        <div class="bg-[#FFFBF7] border border-orange-100 rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-orange-100 text-piedron-orange flex items-center justify-center text-2xl mb-6">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-stone-900 mb-2">Nuestra Dirección</h3>
+            <p class="text-lg font-bold text-stone-800 mb-2">
+              Calle Mariscal Castilla 211
+            </p>
+            <p class="text-stone-600 text-sm mb-6">
+              Distrito de Alto Larán, Chincha. Un ambiente familiar y acogedor para disfrutar en mesa o llevar a casa.
+            </p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Calle+Mariscal+Castilla+211+Alto+Laran+Chincha" target="_blank" class="inline-flex items-center justify-center gap-2 w-full bg-white hover:bg-orange-50 text-piedron-orange border border-orange-200 font-bold py-3 px-4 rounded-xl transition text-sm">
+            <i class="fa-solid fa-diamond-turn-right"></i>
+            <span>Ver en Google Maps</span>
+          </a>
+        </div>
+
+        <!-- Tarjeta 2: Horario de Atención -->
+        <div class="bg-[#FFFBF7] border border-orange-100 rounded-3xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-green-100 text-piedron-green flex items-center justify-center text-2xl mb-6">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-stone-900 mb-4">Horario de Atención</h3>
+            
+            <div class="space-y-4">
+              <div class="bg-white p-4 rounded-2xl border border-orange-100">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-piedron-orange block mb-1">
+                  <i class="fa-solid fa-sun mr-1"></i> Turno Almuerzo
+                </span>
+                <p class="text-lg font-extrabold text-stone-900">12:00 m. a 2:00 p. m.</p>
+                <p class="text-xs text-stone-500 mt-0.5">Menús del día y platos a la carta</p>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border border-orange-100">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-piedron-green block mb-1">
+                  <i class="fa-solid fa-moon mr-1"></i> Turno Noche
+                </span>
+                <p class="text-lg font-extrabold text-stone-900">6:00 p. m. a 10:00 p. m.</p>
+                <p class="text-xs text-stone-500 mt-0.5">Pollo a la brasa, mostritos, caldos y más</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: WhatsApp Pedidos -->
+        <div class="bg-gradient-to-br from-piedron-green to-piedron-greenDark text-white rounded-3xl p-8 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-white/15 text-white flex items-center justify-center text-3xl mb-6">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <h3 class="text-xl font-extrabold mb-2">Pedidos por WhatsApp</h3>
+            <p class="text-green-100 text-sm mb-6">
+              Escríbenos directamente para reservar tu mesa o solicitar tu pedido rápido.
+            </p>
+            <div class="bg-black/20 rounded-2xl p-4 mb-6">
+              <span class="text-xs uppercase tracking-wider text-green-200 font-bold block">Número Oficial</span>
+              <span class="text-3xl font-extrabold tracking-tight">956 006 779</span>
+            </div>
+          </div>
+          <a href="https://wa.me/51956006779?text=Hola%20El%20Piedr%C3%B3n,%20quisiera%20hacer%20un%20pedido" target="_blank" class="inline-flex items-center justify-center gap-2 w-full bg-white text-piedron-greenDark hover:bg-green-50 font-extrabold py-3.5 px-4 rounded-xl transition shadow-md">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span>Enviar Mensaje Ahora</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-piedron-dark text-stone-300 py-12 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-stone-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-piedron-orange flex items-center justify-center text-white font-extrabold text-xl">
+            P
+          </div>
+          <div>
+            <p class="text-lg font-extrabold text-white leading-none">El Piedrón</p>
+            <p class="text-xs text-piedron-orange font-bold tracking-wider uppercase mt-1">Restaurant - Pollería</p>
+          </div>
+        </div>
+
+        <div class="text-center md:text-right text-sm space-y-1">
+          <p><i class="fa-solid fa-location-dot text-piedron-orange mr-1.5"></i> Calle Mariscal Castilla 211, Alto Larán</p>
+          <p><i class="fa-brands fa-whatsapp text-green-400 mr-1.5"></i> WhatsApp: <strong>956 006 779</strong> &nbsp;|&nbsp; Horario: 12:00 m. – 2:00 p. m. y 6:00 p. m. – 10:00 p. m.</p>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-stone-500">
+        &copy; 2026 El Piedrón - Restaurant Pollería. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="https://wa.me/51956006779?text=Hola%20El%20Piedr%C3%B3n,%20quisiera%20hacer%20una%20consulta" target="_blank" aria-label="Contactar por WhatsApp" class="fixed bottom-6 right-6 z-40 bg-piedron-green hover:bg-piedron-greenDark text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl transition transform hover:scale-110">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- NOTIFICACIÓN TOAST AL AGREGAR PRODUCTO -->
+  <div id="toast" class="fixed bottom-24 right-6 z-50 bg-stone-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2.5 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300">
+    <i class="fa-solid fa-circle-check text-green-400"></i>
+    <span id="toast-msg">Producto agregado al pedido</span>
+  </div>
+
+  <!-- MODAL / PANEL LATERAL DEL CARRITO DE PEDIDOS -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <!-- Fondo oscuro -->
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    
+    <!-- Panel derecho -->
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col justify-between">
+      <!-- Cabecera carrito -->
+      <div class="p-6 bg-piedron-orange text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-bag-shopping text-2xl"></i>
+          <div>
+            <h3 class="font-extrabold text-lg leading-none">Tu Pedido</h3>
+            <p class="text-xs text-orange-100 mt-1">El Piedrón - Alto Larán</p>
+          </div>
+        </div>
+        <button onclick="toggleCart()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Lista de ítems -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Contenido dinámico -->
+      </div>
+
+      <!-- Pie del carrito con datos de entrega y botón WhatsApp -->
+      <div class="p-6 bg-orange-50/70 border-t border-orange-100 space-y-4">
+        <div>
+          <label for="customer-note" class="block text-xs font-bold text-stone-700 uppercase mb-1">
+            Dirección de entrega o nota (Opcional)
+          </label>
+          <input type="text" id="customer-note" placeholder="Ej: Para recoger en local / Calle..." class="w-full px-3.5 py-2.5 rounded-xl border border-orange-200 bg-white text-sm focus:outline-none focus:border-piedron-orange">
+        </div>
+
+        <div class="flex items-center justify-between text-lg font-extrabold text-stone-900 pt-2">
+          <span>Total estimado:</span>
+          <span id="cart-total" class="text-2xl text-piedron-orange">S/ 0.00</span>
+        </div>
+
+        <button onclick="sendOrderWhatsApp()" id="send-wa-btn" class="w-full bg-piedron-green hover:bg-piedron-greenDark disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold py-4 px-5 rounded-2xl shadow-lg transition flex items-center justify-center gap-2.5">
+          <i class="fa-brands fa-whatsapp text-xl"></i>
+          <span>Enviar Pedido al 956 006 779</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT DE CATÁLOGO Y CARRITO INTERACTIVO -->
+  <script>
+    // Catálogo completo con los precios exactos proporcionados
+    const menuItems = [
+      {
+        id: 1,
+        name: "Pollo Entero",
+        category: "brasa",
+        categoryLabel: "Pollo a la Brasa",
+        price: 65.00,
+        desc: "1 Pollo a la brasa entero + papas fritas familiares + ensalada y cremas.",
+        icon: "fa-fire-burner",
+        highlight: true
+      },
+      {
+        id: 2,
+        name: "1/2 Pollo",
+        category: "brasa",
+        categoryLabel: "Pollo a la Brasa",
+        price: 33.00,
+        desc: "Medio pollo a la brasa dorado + porción generosa de papas fritas + ensalada y cremas.",
+        icon: "fa-drumstick-bite",
+        highlight: false
+      },
+      {
+        id: 3,
+        name: "1/4 Pollo",
+        category: "brasa",
+        categoryLabel: "Pollo a la Brasa",
+        price: 17.00,
+        desc: "Un cuarto de pollo a la brasa + papas fritas crocantes + ensalada y cremas.",
+        icon: "fa-drumstick-bite",
+        highlight: true
+      },
+      {
+        id: 4,
+        name: "1/8 Pollo",
+        category: "brasa",
+        categoryLabel: "Pollo a la Brasa",
+        price: 10.00,
+        desc: "Octavo de pollo a la brasa acompañado de papas fritas y cremas de la casa.",
+        icon: "fa-drumstick-bite",
+        highlight: false
+      },
+      {
+        id: 5,
+        name: "Mostrito",
+        category: "combinados",
+        categoryLabel: "Combinados",
+        price: 12.00,
+        desc: "1/8 de pollo a la brasa + arroz chaufa sabroso + papas fritas y cremas.",
+        icon: "fa-plate-wheat",
+        highlight: true
+      },
+      {
+        id: 6,
+        name: "Mostrazo",
+        category: "combinados",
+        categoryLabel: "Combinados",
+        price: 17.00,
+        desc: "1/4 de pollo a la brasa + abundante arroz chaufa + papas fritas y cremas.",
+        icon: "fa-plate-wheat",
+        highlight: true
+      },
+      {
+        id: 7,
+        name: "Arroz Chaufa",
+        category: "combinados",
+        categoryLabel: "Criollos y Salteados",
+        price: 12.00,
+        desc: "Arroz chaufa tradicional salteado al wok con trozos de pollo, huevo y cebollita china.",
+        icon: "fa-bowl-rice",
+        highlight: false
+      },
+      {
+        id: 8,
+        name: "Caldo de Gallina",
+        category: "combinados",
+        categoryLabel: "Sopas",
+        price: 10.00,
+        desc: "Caldo caliente con presa de gallina, fideos, papa amarilla, huevo, limón y cancha.",
+        icon: "fa-bowl-food",
+        highlight: false
+      },
+      {
+        id: 9,
+        name: "Platos a la Carta",
+        category: "carta",
+        categoryLabel: "Especiales",
+        price: 25.00,
+        desc: "Variedad de platos criollos y especiales preparados al momento con ingredientes frescos.",
+        icon: "fa-utensils",
+        highlight: false
+      },
+      {
+        id: 10,
+        name: "Menú",
+        category: "carta",
+        categoryLabel: "Almuerzo Diario",
+        price: 10.00,
+        desc: "Almuerzo casero completo del día (entrada + plato de fondo). Disponible de 12:00 m. a 2:00 p. m.",
+        icon: "fa-bell-concierge",
+        highlight: false
+      },
+      {
+        id: 11,
+        name: "Hamburguesa",
+        category: "carta",
+        categoryLabel: "Al Paso",
+        price: 6.00,
+        desc: "Hamburguesa clásica recién hecha con pan suave, papas al hilo y cremas.",
+        icon: "fa-burger",
+        highlight: false
+      }
+    ];
+
+    let cart = [];
+
+    // Renderizar tarjetas del menú
+    function renderMenu(filter = 'todos') {
+      const grid = document.getElementById('menu-grid');
+      const filtered = filter === 'todos' 
+        ? menuItems 
+        : menuItems.filter(item => item.category === filter);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-2xl p-6 border ${item.highlight ? 'border-orange-200' : 'border-stone-200/80'} card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-lg bg-orange-50 text-piedron-orange">
+                <i class="fa-solid ${item.icon}"></i>
+                ${item.categoryLabel}
+              </span>
+              ${item.highlight ? '<span class="text-[11px] font-extrabold text-piedron-green bg-green-50 px-2 py-0.5 rounded-md">Popular</span>' : ''}
+            </div>
+
+            <div class="flex items-baseline justify-between gap-3 mb-2">
+              <h3 class="text-xl font-extrabold text-stone-900">${item.name}</h3>
+              <span class="text-2xl font-extrabold text-piedron-orange shrink-0">S/ ${item.price.toFixed(2)}</span>
+            </div>
+
+            <p class="text-stone-600 text-sm leading-relaxed mb-5">
+              ${item.desc}
+            </p>
+          </div>
+
+          <button onclick="addToCart('${item.name}', ${item.price})" class="w-full bg-orange-50 hover:bg-piedron-orange text-piedron-orange hover:text-white border border-orange-200 hover:border-piedron-orange font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+            <i class="fa-solid fa-plus"></i>
+            <span>Agregar al Pedido</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Filtrar categorías
+    function filterMenu(category) {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.classList.remove('bg-white', 'text-stone-700', 'border', 'border-orange-200');
+          btn.classList.add('bg-piedron-orange', 'text-white', 'shadow-sm');
+        } else {
+          btn.classList.add('bg-white', 'text-stone-700', 'border', 'border-orange-200');
+          btn.classList.remove('bg-piedron-orange', 'text-white', 'shadow-sm');
+        }
+      });
+      renderMenu(category);
+    }
+
+    // Agregar al carrito
+    function addToCart(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`Agregado: ${name}`);
+    }
+
+    // Cambiar cantidad en carrito
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    // Actualizar interfaz del carrito
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const itemsContainer = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+      const sendBtn = document.getElementById('send-wa-btn');
+
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+      badge.textContent = totalQty;
+      totalEl.textContent = `S/ ${totalAmount.toFixed(2)}`;
+
+      if (cart.length === 0) {
+        sendBtn.disabled = true;
+        itemsContainer.innerHTML = `
+          <div class="text-center py-12 text-stone-400">
+            <i class="fa-solid fa-utensils text-4xl mb-3 text-orange-200"></i>
+            <p class="font-bold text-stone-600">Tu pedido está vacío</p>
+            <p class="text-xs mt-1">Elige platos de nuestra carta para armar tu orden.</p>
+          </div>
+        `;
+        return;
+      }
+
+      sendBtn.disabled = false;
+      itemsContainer.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center justify-between gap-3 bg-[#FFFBF7] p-3.5 rounded-2xl border border-orange-100">
+          <div>
+            <p class="font-bold text-stone-900 text-sm">${item.name}</p>
+            <p class="text-xs font-extrabold text-piedron-orange">S/ ${(item.price * item.qty).toFixed(2)} <span class="text-stone-400 font-normal">(S/ ${item.price.toFixed(2)} c/u)</span></p>
+          </div>
+          <div class="flex items-center gap-2 bg-white border border-orange-200 rounded-xl px-2 py-1">
+            <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 flex items-center justify-center text-stone-600 hover:text-piedron-orange font-bold">-</button>
+            <span class="text-sm font-extrabold w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 flex items-center justify-center text-stone-600 hover:text-piedron-orange font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Abrir/cerrar drawer
+    function toggleCart() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    // Mostrar notificación rápida
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-10', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-10', 'opacity-0');
+      }, 2200);
+    }
+
+    // Enviar pedido formateado a WhatsApp 956006779
+    function sendOrderWhatsApp() {
+      if (cart.length === 0) return;
+
+      const note = document.getElementById('customer-note').value.trim();
+      const totalAmount = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+      let message = `¡Hola *El Piedrón - Restaurant Pollería*! Quisiera realizar el siguiente pedido:\n\n`;
+      cart.forEach(item => {
+        message += `• ${item.qty}x ${item.name} — S/ ${(item.price * item.qty).toFixed(2)}\n`;
+      });
+      message += `\n*Total estimado:* S/ ${totalAmount.toFixed(2)}`;
+      if (note) {
+        message += `\n*Nota / Dirección:* ${note}`;
+      }
+      message += `\n\n¡Muchas gracias!`;
+
+      const url = `https://wa.me/51956006779?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    // Inicializar al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu('todos');
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
